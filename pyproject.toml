@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "complaint-system"
+version = "0.1.0"
+description = "Complaints Agentic Solution using AWS Strands Agents SDK and Amazon Bedrock"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Developer"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    # Ollama extra powers local Live Mode; the OpenAI extra is the client
+    # library used for the free hosted providers (Groq/Gemini OpenAI-
+    # compatible endpoints). Both are open-source and free to install.
+    "strands-agents[ollama]>=0.1.0",
+    "strands-agents[openai]>=0.1.0",
+    "strands-agents-tools>=0.1.0",
+    "streamlit>=1.28.0",
+]
+
+[project.optional-dependencies]
+# AWS extras are only needed for the optional AgentCore/Bedrock deployment path.
+# ResolveNexa AI runs fully locally without them.
+aws = [
+    "bedrock-agentcore>=0.1.0",
+    "strands-agents[bedrock]>=0.1.0",
+]
+mcp = [
+    "mcp>=1.0.0",
+]
+infra = [
+    "aws-cdk-lib>=2.100.0",
+    "constructs>=10.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["complaint_system*", "shared*"]
+
+

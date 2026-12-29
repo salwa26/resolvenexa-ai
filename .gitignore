@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+tests/
+.hypothesis/
+
+# CDK
+cdk.out/
+
+# AgentCore
+.bedrock_agentcore.yaml
+.bedrock_agentcore/agent/dependencies.zip
+.bedrock_agentcore/agent/dependencies.hash
+
+# Kiro
+.kiro/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# uv
+uv.lock
+
+# Environment
+.env
+.venv/
+venv/
+env/
+
+# ResolveNexa AI local data
+*.db
+resolvenexa.db
+*.sqlite
+
+# OS
+.DS_Store
+Thumbs.db
