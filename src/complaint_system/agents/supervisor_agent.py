@@ -17,6 +17,7 @@ from ..utils.json_parser import (
 )
 from .complaints_agent import complaints_agent
 from shared.complaints.agent_logic import create_model
+from shared.models.complaint_response import normalize_routing
 
 COMPLAINTS_AGENT_ENDPOINT_ENV = "COMPLAINTS_AGENT_ENDPOINT"
 
@@ -130,7 +131,11 @@ class SupervisorAgent:
                 if isinstance(item, dict) and item.get("type") == "text":
                     text = item.get("text", "")
                     if text:
-                        return ComplaintResponse.from_json(text)
+                        parsed_response = ComplaintResponse.from_json(text)
+                        parsed_response.routing_group = normalize_routing(
+                            parsed_response.category, parsed_response.routing_group
+                        )
+                        return parsed_response
 
             return None
         except (json.JSONDecodeError, KeyError, TypeError):
@@ -257,6 +262,9 @@ Respond with a JSON object containing classification, matched_criteria, and reas
                     result_data = json.loads(tool_result)
                     if "status" not in result_data or result_data.get("status") != "error":
                         complaint_response = ComplaintResponse.from_json(tool_result)
+                        complaint_response.routing_group = normalize_routing(
+                            complaint_response.category, complaint_response.routing_group
+                        )
                 except (json.JSONDecodeError, KeyError):
                     pass
             

@@ -9,6 +9,7 @@ from streamlit.runtime.scriptrunner import add_script_run_ctx, get_script_run_ct
 
 from ..agents.complaints_agent import complaints_agent
 from shared.complaints.agent_logic import create_model
+from shared.models.complaint_response import normalize_routing
 from ..agents.supervisor_agent import _build_system_prompt
 from ..models.agent_response import AgentResponse
 from ..models.complaint import Complaint
@@ -325,6 +326,9 @@ Respond with a JSON object containing classification, matched_criteria, and reas
                     result_data = json.loads(tool_result)
                     if "status" not in result_data or result_data.get("status") != "error":
                         complaint_response = ComplaintResponse.from_json(tool_result)
+                        complaint_response.routing_group = normalize_routing(
+                            complaint_response.category, complaint_response.routing_group
+                        )
                 except (json.JSONDecodeError, KeyError):
                     pass
             

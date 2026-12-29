@@ -375,6 +375,13 @@ def _render_sidebar(agentcore_endpoint_provider) -> str | None:
             provider = guards.hosted_provider()
             if provider:
                 st.success(f"🖥️ Live Mode — real agent inference via {provider.capitalize()} free tier")
+                api_key_env_value = os.environ.get(
+                    "GROQ_API_KEY" if provider == "groq" else "GEMINI_API_KEY", ""
+                )
+                st.caption(
+                    f"Provider API key length: {len(api_key_env_value.strip())} characters "
+                    "(diagnostic only; the key itself is never displayed)"
+                )
                 try:
                     usage = guards.usage_today()
                     st.caption(

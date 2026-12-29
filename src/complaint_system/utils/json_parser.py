@@ -8,6 +8,7 @@ import json
 from typing import Any
 
 from shared.parsing.json_parser import find_json_objects, parse_agent_response
+from shared.models.complaint_response import normalize_routing
 from ..models.complaint_response import ComplaintResponse
 
 
@@ -139,6 +140,7 @@ def extract_complaint_response(text: str) -> ComplaintResponse | None:
                 return ComplaintResponse(
                     severity=data['severity'],
                     category=data['category'],
+                    routing_group=normalize_routing(data['category'], data.get('routing_group', 'disputes')),
                     actions_taken=data.get('actions_taken', []),
                     next_steps=data.get('next_steps', [])
                 )
@@ -172,6 +174,7 @@ def extract_from_tool_results(messages: list) -> ComplaintResponse | None:
                                     return ComplaintResponse(
                                         severity=data['severity'],
                                         category=data['category'],
+                                        routing_group=normalize_routing(data['category'], data.get('routing_group', 'disputes')),
                                         actions_taken=data.get('actions_taken', []),
                                         next_steps=data.get('next_steps', [])
                                     )

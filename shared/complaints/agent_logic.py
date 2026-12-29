@@ -262,25 +262,7 @@ def create_model(model_config: dict | None = None):
 # Deterministic routing correction applied after parsing. Small models
 # occasionally return the generic "disputes" routing even when the category
 # maps to a specialist queue under the agent's own guidelines.
-CATEGORY_ROUTING = {
-    "fraud_claim": "fraud_and_security",
-    "unauthorized_transaction": "fraud_and_security",
-    "identity_theft": "fraud_and_security",
-    "account_takeover": "fraud_and_security",
-    "credit_reporting_error": "credit_services",
-    "credit_limit_dispute": "credit_services",
-    "loan_servicing_problem": "credit_services",
-    "interest_rate_dispute": "credit_services",
-    "account_access_issue": "account_services",
-    "account_closure": "account_services",
-    "statement_error": "account_services",
-    "wrong_balance": "account_services",
-    "fee_dispute": "billing_and_fees",
-    "overcharge": "billing_and_fees",
-    "late_fee": "billing_and_fees",
-    "hidden_fee": "billing_and_fees",
-    "incorrect_charge": "billing_and_fees",
-}
+from shared.models.complaint_response import normalize_routing
 
 
 class ComplaintsAgentLogic:
@@ -344,12 +326,7 @@ Provide your assessment in readable markdown, then include the structured JSON c
 
         category = parsed.get("category", "general_complaint")
         routing_group = parsed.get("routing_group", "disputes")
-
-        normalized = routing_group.strip().lower()
-        category_key = str(category).strip().lower()
-        if category_key in CATEGORY_ROUTING:
-            normalized = CATEGORY_ROUTING[category_key]
-        routing_group = normalized
+        routing_group = normalize_routing(category, routing_group)
         actions_taken = parsed.get("actions_taken", [])
         next_steps = parsed.get("next_steps", [])
 
