@@ -21,8 +21,8 @@ def main() -> None:
         st.subheader("Reach us")
         st.markdown(
             "- Website: [resolvenexa.com](https://resolvenexa.com)\n"
-            "- Email: hello@resolvenexa.com\n"
-            "- Demo requests: demos@resolvenexa.com"
+            "- Email: contact@resolvenexa.com\n"
+            "- Demo requests: contact@resolvenexa.com"
         )
     with col2:
         st.subheader("What to include")
@@ -33,7 +33,7 @@ def main() -> None:
         )
 
     st.divider()
-    st.caption("Placeholder contact details for the MVP. Replace them before publishing the public site.")
+    st.caption("Contact: contact@resolvenexa.com")
 
 
 if __name__ == "__main__":

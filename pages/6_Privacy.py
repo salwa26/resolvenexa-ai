@@ -54,7 +54,7 @@ def main() -> None:
         "by your internal policies."
     )
 
-    st.caption("Questions? Contact privacy@resolvenexa.com (placeholder address for the MVP).")
+    st.caption("Questions about privacy? Contact contact@resolvenexa.com")
 
 
 if __name__ == "__main__":
