@@ -53,7 +53,7 @@ RESOLVENEXA_SESSION_RUN_BUDGET = "10"
 ```
 
    Secrets are encrypted and never appear in your repository. The startup secrets bridge copies them into the environment before any agent is constructed. Use this mechanism for any future key as well — never hard-code keys, never commit `.env`.
-
+                                      fvc
 4. Deploy, then verify the hosted live path:
    - Create a free key at console.groq.com (no credit card) and confirm your organization's current limits on the console's limits page.
    - Run one complaint sample in **Live Demo**. Both agent panels must stream provider-backed output (not the Demonstration Mode badge), the supervisor reasoning must appear, the Complaints Agent must return severity/category/routing, and the approval gate must update the dashboard.
@@ -93,3 +93,27 @@ Both providers are wired today; no code change is needed to switch. When a provi
 - [ ] Contact and privacy emails on the pages are addresses you control.
 - [ ] `.env` and `*.db` remain git-ignored.
 - [ ] Synthetic-data statement visible on Samples and Privacy pages.
+
+
+---
+
+## Live deployment record (updated 2026-12-30)
+
+Verified state:
+
+- Streamlit Community Cloud app is **public** and loads for signed-out visitors; badge shows Live Mode with real Groq inference (hosted sample verified end to end: classification, tool-routed complaints analysis with Billing & Fees routing after the normalization commit, human approval, `live-groq` dashboard rows).
+- Canonical app URL currently assigned by Streamlit:
+  `https://resolvenexa-ai-vnehzdarzhnnqld2kuwbnz.streamlit.app/`
+  A shorter custom subdomain (for example `resolvenexa-demo`) may be set in App settings → App URL after deleting duplicate private app cards; if renamed, update the two `href` values in `landing/index.html` accordingly.
+- Landing page source: `landing/index.html`; upload copy refreshed at `Desktop\resolvenexa-site\index.html`; both demo links point at the canonical app URL above.
+- Repository `salwa26/resolvenexa-ai` is clean and pushed through commit `1c10e23` ("Point landing demo links at the assigned Streamlit app URL").
+- Groq free-tier limits confirmed from the account console (gpt-oss-120b: 10 RPM, 100 RPD, 8K TPM, 200K TPD); app guards aligned at ~90 requests / 180K tokens / 3 requests + 6K tokens per run (~30 full analyses per UTC day).
+
+Remaining owner actions (dashboard logins only):
+
+1. Cloudflare Pages → Direct Upload of `Desktop\resolvenexa-site` (exactly 1 file) → deploy → verify the `resolvenexa.pages.dev` preview renders.
+2. Same Pages project → Domains → attach `resolvenexa.com` and `www.resolvenexa.com` (creates the DNS records; the domain currently has none — external lookup returns NXDOMAIN until this step runs).
+3. Optional clean public link: Cloudflare → Rules → Redirect Rules → `app.resolvenexa.com` → canonical app URL (301).
+4. Cloudflare → domain → Email → Email Routing: verify personal inbox, create `hello@resolvenexa.com` forward; after it forwards, update the app Contact/Privacy placeholder emails and push that commit.
+5. AWS account created with `hello@resolvenexa.com`; record the 12-digit Account ID; set a $1 billing alarm.
+6. Submit the startup credits form at `https://aws.amazon.com/startups/credits/kiro` (Starter tier; website `https://resolvenexa.com`; same email; bootstrapped; no Activate credits) before the December 31, 2026 window closes. Credits arrive by email on rolling review, deposit to the AWS Account ID, and last one year — cancel the subscription in AWS Billing before they expire to avoid automatic paid continuation.
